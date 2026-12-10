@@ -1,5 +1,1 @@
 blank_issues_enabled: false
-contact_links:
-  - name: Questions and general discussion
-    url: https://github.com/NathanNguyen3D/Plugins-Manager---Blender/discussions
-    about: Use GitHub Discussions for general questions instead of bug reports.
