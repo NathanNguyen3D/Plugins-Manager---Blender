@@ -6,6 +6,8 @@
 
 **Organize · Manage · Create**
 
+[![Automated Checks](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/actions/workflows/checks.yml/badge.svg)](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/actions/workflows/checks.yml)
+
 A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favorite, organize, enable, disable, install, and uninstall add-ons without repeatedly opening Preferences.
 
 [Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Usage](#usage) · [Compatibility](#compatibility) · [Limitations](#known-limitations)
@@ -80,6 +82,19 @@ A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favor
 - **Tested by the developer:** Blender 5.2.0 LTS on Windows.
 - Blender 4.2–5.1 and other operating systems have not been verified by the developer.
 - Blender 2.8–4.1 are not supported.
+
+## Automated checks
+
+GitHub Actions runs the automated checks on pushes to `main`, pull requests, and manual workflow dispatches.
+
+To run the same checks locally, use Python 3.11 or newer:
+
+```bash
+python -m unittest discover -s tests -v
+python tools/build_package.py --output dist/plugins_manager.zip
+```
+
+The tests cover configuration sanitization, add-on dependency discovery, package inspection, collection ownership logic, source validation, and extension ZIP integrity. They use lightweight Blender API stubs, so they do not replace manual testing inside Blender. The workflow also uploads the validated installable ZIP as a downloadable build artifact.
 
 ## Development & AI Assistance
 
