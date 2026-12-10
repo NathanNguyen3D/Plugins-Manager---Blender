@@ -4,7 +4,7 @@ id = "plugins_manager"
 version = "1.0.1"
 name = "Plugins Manager"
 tagline = "Manage add-ons from the N-panel with favorites and collections"
-maintainer = "Plugins Manager contributors <nathannguyen3d@gmail.com>"
+maintainer = "Nathan Nguyen <nathannguyen3d@gmail.com>"
 type = "add-on"
 
 blender_version_min = "4.2.0"
