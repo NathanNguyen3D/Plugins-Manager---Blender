@@ -12,25 +12,6 @@ import bpy
 
 ROOT = Path(__file__).resolve().parents[1]
 ADDON_NAME = "plugins_manager_ci"
-ADDON_CLASSES = (
-    "PLUGINS_MANAGER_Props",
-    "PLUGINS_MANAGER_OT_toggle_addon",
-    "PLUGINS_MANAGER_OT_toggle_favorite",
-    "PLUGINS_MANAGER_OT_toggle_info",
-    "PLUGINS_MANAGER_OT_collection_menu",
-    "PLUGINS_MANAGER_OT_collection_member",
-    "PLUGINS_MANAGER_OT_collection_create",
-    "PLUGINS_MANAGER_OT_collection_rename",
-    "PLUGINS_MANAGER_OT_collection_delete",
-    "PLUGINS_MANAGER_OT_collection_toggle",
-    "PLUGINS_MANAGER_OT_collection_expand",
-    "PLUGINS_MANAGER_OT_refresh",
-    "PLUGINS_MANAGER_OT_clear_search",
-    "PLUGINS_MANAGER_OT_install_addon",
-    "PLUGINS_MANAGER_OT_uninstall_addon",
-    "PLUGINS_MANAGER_PT_main",
-)
-
 
 def check(condition: bool, message: str) -> None:
     if not condition:
@@ -61,16 +42,15 @@ def main() -> None:
         check(bpy.app.timers.is_registered(addon._startup),
               "Startup reconciliation timer was not registered.")
 
-        for class_name in ADDON_CLASSES:
-            cls = next(
-                (getattr(module, class_name) for module in
-                 (addon.props, addon.operators, addon.ui)
-                 if hasattr(module, class_name)),
-                None,
-            )
-            check(cls is not None, "Expected Blender class is missing: " + class_name)
-            check(hasattr(bpy.types, class_name),
-                  "Blender did not expose registered class: " + class_name)
+        for module, base_type in (
+            (addon.props, bpy.types.PropertyGroup),
+            (addon.operators, bpy.types.Operator),
+            (addon.ui, bpy.types.Panel),
+        ):
+            for cls in module.classes:
+                registered_class = base_type.bl_rna_get_subclass_py(cls.__name__, None)
+                check(registered_class is cls,
+                      "Blender did not register class: " + cls.__name__)
 
         result = bpy.ops.plugins_manager.refresh()
         check("FINISHED" in result, "Refresh operator did not finish successfully.")
@@ -83,9 +63,13 @@ def main() -> None:
           "WindowManager.plugins_manager property remained after unregister.")
     check(not bpy.app.timers.is_registered(addon._startup),
           "Startup reconciliation timer remained after unregister.")
-    for module in (addon.props, addon.operators, addon.ui):
-        for cls in getattr(module, "classes", ()):
-            check(not hasattr(bpy.types, cls.__name__),
+    for module, base_type in (
+        (addon.props, bpy.types.PropertyGroup),
+        (addon.operators, bpy.types.Operator),
+        (addon.ui, bpy.types.Panel),
+    ):
+        for cls in module.classes:
+            check(base_type.bl_rna_get_subclass_py(cls.__name__, None) is None,
                   "Blender class remained registered after unregister: " + cls.__name__)
 
     print("PLUGINS_MANAGER_BLENDER_INTEGRATION_OK "
