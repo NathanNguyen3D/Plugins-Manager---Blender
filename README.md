@@ -36,7 +36,8 @@ A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favor
 
 ### Blender 4.2 and newer
 
-1. Download `plugins_manager-1.0.1.zip` from the project's distribution page.
+1. Download the latest version from the
+   [GitHub Releases page](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/releases/latest).
 2. In Blender, open **Edit → Preferences → Get Extensions**.
 3. Open the menu in the top-right corner and choose **Install from Disk…**.
 4. Select the downloaded ZIP and install it.
