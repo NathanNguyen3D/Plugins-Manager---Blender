@@ -1,18 +1,10 @@
-<div align="center">
-
-<img src="assets/banner.webp" alt="Plugins Manager — Organize, Manage, Create" width="100%">
-
 # Plugins Manager
-
-**Organize · Manage · Create**
-
-[![Automated Checks](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/actions/workflows/checks.yml/badge.svg)](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/actions/workflows/checks.yml)
 
 A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favorite, organize, enable, disable, install, and uninstall add-ons without repeatedly opening Preferences.
 
-[Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Usage](#usage) · [Compatibility](#compatibility) · [Limitations](#known-limitations)
+[![Automated Checks](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/actions/workflows/checks.yml/badge.svg)](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/actions/workflows/checks.yml)
 
-</div>
+[Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Usage](#usage) · [Compatibility](#compatibility) · [Limitations](#known-limitations)
 
 ---
 
@@ -38,8 +30,7 @@ A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favor
 
 ### Blender 4.2 and newer
 
-1. Download the latest version from the
-   [GitHub Releases page](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/releases/latest).
+1. Download the latest version from the [GitHub Releases page](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/releases/latest).
 2. In Blender, open **Edit → Preferences → Get Extensions**.
 3. Open the menu in the top-right corner and choose **Install from Disk…**.
 4. Select the downloaded ZIP and install it.
@@ -79,22 +70,23 @@ A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favor
 ## Compatibility
 
 - **Declared minimum:** Blender 4.2.0.
-- **Tested by the developer:** Blender 5.2.0 LTS on Windows.
-- Blender 4.2–5.1 and other operating systems have not been verified by the developer.
+- **Automated background integration checks:** Blender 4.2 LTS and 5.2.
+- **Developer manual test:** Blender 5.2.0 LTS on Windows.
+- CI runs on Linux in background mode. It verifies registration, a Refresh operator call, and clean unregistration; it does not verify the interactive N-panel, file dialogs, or platform-specific behavior.
 - Blender 2.8–4.1 are not supported.
 
 ## Automated checks
 
-GitHub Actions runs the automated checks on pushes to `main`, pull requests, and manual workflow dispatches.
+GitHub Actions runs checks on pushes to `main`, pull requests, and manual workflow dispatches.
 
-To run the same checks locally, use Python 3.11 or newer:
+Run the Python unit tests and package validation locally with Python 3.11 or newer:
 
 ```bash
 python -m unittest discover -s tests -v
 python tools/build_package.py --output dist/plugins_manager.zip
 ```
 
-The tests cover configuration sanitization, add-on dependency discovery, package inspection, collection ownership logic, source validation, and extension ZIP integrity. They use lightweight Blender API stubs, so they do not replace manual testing inside Blender. The workflow also uploads the validated installable ZIP as a downloadable build artifact.
+The unit tests cover configuration sanitization, add-on dependency discovery, package inspection, collection ownership logic, source validation, and extension ZIP integrity. They use lightweight Blender API stubs. The separate Blender integration job downloads real Blender 4.2 and 5.2 builds and runs a background smoke test against the add-on source, including registration, the Refresh operator, and unregistration. This does not replace manual GUI testing. The workflow also uploads the validated installable ZIP as a downloadable build artifact.
 
 ## Development & AI Assistance
 
@@ -110,7 +102,7 @@ AI assistance is openly acknowledged as part of the development process. This ac
 - Built-in add-ons shipped with Blender and add-ons in the read-only System extension repository cannot be uninstalled through this tool.
 - Extension ZIPs are installed into the local writable repository. Installing directly from remote extension repositories remains part of Blender's own **Get Extensions** workflow.
 - Blender's own preference-saving behavior affects whether enabled states persist across restarts. Active collection states are re-applied by Plugins Manager during startup.
-- The developer's test report records 77 checks (75 passed outright; two test-script expectations were corrected). A true quit-and-relaunch test, manual interaction with file-browser/dialog windows, other Blender versions, and macOS/Linux were not tested.
+- The integration test runs Blender in background mode. A true quit-and-relaunch test, manual interaction with file-browser/dialog windows, GUI behavior, and macOS/Linux desktop behavior have not been verified by the developer.
 
 ## Data and privacy
 
@@ -130,8 +122,4 @@ The Extension manifest declares **GNU General Public License v3.0 or later (GPL-
 
 ---
 
-<div align="center">
-
 **Plugins Manager** · Free Blender community tool
-
-</div>
