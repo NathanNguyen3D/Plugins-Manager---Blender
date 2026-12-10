@@ -80,6 +80,14 @@ A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favor
 - Blender 4.2–5.1 and other operating systems have not been verified by the developer.
 - Blender 2.8–4.1 are not supported.
 
+## Development & AI Assistance
+
+Plugins Manager was developed with significant assistance from **Claude AI (Anthropic)**, which helped generate, modify, and debug much of the source code.
+
+The project requirements, feature direction, design decisions, testing decisions, and release management were guided by the project maintainer.
+
+AI assistance is openly acknowledged as part of the development process. This acknowledgment does not make a legal claim about copyright ownership.
+
 ## Known limitations
 
 - Add-on dependencies are detected heuristically from top-level imports in an add-on's `__init__.py`. Imports in submodules and dynamic imports may not be detected.
