@@ -1,75 +1,113 @@
-# Plugins Manager 1.0.1 (Blender add-on)
+<div align="center">
 
-Preferences > Add-ons, brought into the 3D Viewport sidebar (N-panel), plus Favorites and Addon Collections.
+<img src="assets/banner.webp" alt="Plugins Manager — Organize, Manage, Create" width="100%">
 
-## Package contents
+# Plugins Manager
 
-| File | Use |
+**Organize · Manage · Create**
+
+A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favorite, organize, enable, disable, install, and uninstall add-ons without repeatedly opening Preferences.
+
+[Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Usage](#usage) · [Compatibility](#compatibility) · [Limitations](#known-limitations)
+
+</div>
+
+---
+
+## Screenshots
+
+| Favorites and Collections | Enabled and Disabled Add-ons |
 |---|---|
-| `plugins_manager-1.0.1.zip` | **Recommended.** Blender Extension package (Blender 4.2+). |
-| `plugins_manager-1.0.1-legacy.zip` | Same code as a classic add-on zip (folder inside). |
-| `source_plugins_manager/` | Project folder: `config.py`, `discovery.py`, `manager.py`, `installer.py`, `props.py`, `operators.py`, `ui.py`, `__init__.py`, `blender_manifest.toml`. |
+| ![Favorites and Collections](assets/interface-favorites-collections.webp) | ![Enabled and Disabled Add-ons](assets/interface-addon-lists.webp) |
 
-## Install
+## Features
 
-1. Blender > Edit > Preferences > Get Extensions > top-right arrow menu > **Install from Disk...** > pick `plugins_manager-1.0.1.zip`.
-2. Enable it. (Legacy zip: Preferences > Add-ons > Install from Disk, if your build offers it.)
-3. In the 3D Viewport press **N** and open the **Plugins Manager** tab.
+- **N-panel interface** — manage add-ons directly in `3D Viewport > Sidebar (N) > Plugins Manager`.
+- **Live search** — search by add-on name, module identifier, description, author, or category.
+- **Favorites** — pin frequently used add-ons to a dedicated section.
+- **Addon Collections** — create named groups, add one add-on to multiple collections, and use each collection's master switch.
+- **Shared membership handling** — an add-on required by another active collection or manually enabled is not automatically disabled when a different collection is switched off.
+- **Enabled / Disabled lists** — view add-ons grouped by their current state, with alphabetical sorting.
+- **Install from disk** — install extension ZIPs, legacy add-on ZIPs, or individual `.py` files.
+- **Uninstall** — remove eligible add-ons from disk after a confirmation step.
+- **Persistent settings** — Favorites and collection data are saved in Blender's user configuration folder.
 
-## Use
+## Installation
 
-* **Search** (top): matches name, module id, description, author, category; updates while typing; X clears it.
-* **Star** toggles Favorite. Favorites are listed first, whether enabled or not.
-* **Checkbox + name** enables/disables the add-on for real. Disabling an add-on that other enabled add-ons import asks for confirmation.
-* **Arrow** opens details (description, version, author, type, warnings, Docs / Report Bug, Uninstall).
-* **Collection icon** on a row: tick the collections the add-on belongs to, or "New Collection...". An add-on can be in many collections. **X** (inside a collection) removes it from that collection only.
-* **Collection header**: arrow expands, the checkbox is the master switch (dash = partially enabled; click to restore all), pencil renames, trash deletes (confirmation).
-* **Sorting everywhere** (global lists and inside every collection): Favorites, then Enabled, then Disabled, alphabetical within each level. An add-on appears once per list.
-* **Install Addon** opens the file browser (`.zip` extension, `.zip` legacy or `.py`); options: Overwrite, Enable after install. **Uninstall** (in the details box) asks for confirmation and deletes files; it is separate from disabling.
-* **Refresh** rescans disk. "Hide add-ons already in Collections" keeps the Enabled/Disabled lists shorter.
+### Blender 4.2 and newer
 
-## How collections decide what stays on
+1. Download `plugins_manager-1.0.1.zip` from the project's distribution page.
+2. In Blender, open **Edit → Preferences → Get Extensions**.
+3. Open the menu in the top-right corner and choose **Install from Disk…**.
+4. Select the downloaded ZIP and install it.
+5. Enable **Plugins Manager** if Blender does not enable it automatically.
+6. In the 3D Viewport, press **N** and open the **Plugins Manager** tab.
 
-An add-on is on because of: **manual** (you enabled it, or it was already on when a collection claimed it) and/or **collections** (reference count of active collections that list it).
-A collection only turns off add-ons that are neither manual nor needed by another active collection.
-Example: A = {1,2}, B = {2,3}, both on; turning A off leaves 2 on. If you switch off an add-on that an active collection includes, it is switched off anyway, a warning names the collections, and they show as *partially enabled* (remembered across restarts, not silently re-enabled). Click the collection box to restore it.
-Removing an add-on from an active collection never switches it off; it becomes "manual".
+> The package is an Extension ZIP. Do not extract it before installing.
 
-Data (favorites, collections, membership, active flags, manual set) is stored atomically in `plugins_manager.json` in Blender's user **config** folder; a damaged file is renamed `*.corrupt` and defaults are used.
-After start-up the collections marked active are re-asserted (add-ons you suppressed are left alone).
+## Usage
 
-## Supported Blender versions
+### Search and Favorites
 
-* **Tested:** Blender 5.2.0 LTS (Windows, Python 3.13). That is the only version I ran it on.
-* **Declared minimum:** 4.2 (needs Extensions API, `tomllib`, `addon_utils.enable(refresh_handled=...)`). Not run on 4.2-5.1.
-* Blender 2.8-4.1 is not supported (no Extensions system; code uses newer APIs).
+- Type in the search field to filter the add-on list as you type.
+- Click the star beside an add-on to add or remove it from Favorites.
+- Favorites are displayed in their own section.
 
-## API limitations and decisions
+### Enable and disable
 
-* Neither legacy `bl_info` nor extension manifests declare add-on dependencies. Dependencies are **detected heuristically**: top-level `import`s in an add-on's `__init__.py` that name another installed add-on. Required add-ons are enabled first; disabling a used add-on asks to confirm; a collection will not switch off an add-on another enabled add-on imports. Imports from sub-modules or dynamic imports are not seen.
-* Built-in add-ons (shipped with Blender) and the read-only **System** extension repository can be enabled/disabled but not uninstalled.
-* Uninstalling uses `bpy.ops.extensions.package_uninstall` (extensions) and `bpy.ops.preferences.addon_remove` (legacy). Files in use may be deleted only after a restart; the manager reports this.
-* Extension zips are installed into the local **User Default** repository. Installing from remote repositories (extensions.blender.org) stays in Blender's own Get Extensions UI; once installed they appear here.
-* Blender saves add-on enabled state in user preferences. If auto-save preferences is off, Blender itself may forget enabled states after a restart; collection state is re-applied at start-up by this add-on.
-* The manager never enables, disables, or uninstalls itself and refuses to place itself in a collection.
-* Enabled/disabled state is read live (always correct). The metadata cache is rebuilt on start-up, Refresh, install and uninstall.
+- Use the checkbox/name control to enable or disable an add-on.
+- A disabled add-on is shown dimmed.
+- Expand the arrow beside an add-on to inspect its available metadata and actions.
 
-## Testing report (what was really run)
+### Addon Collections
 
-Tests ran inside a live Blender 5.2.0 LTS session, driving the real operators (`bpy.ops.plugins_manager.*`) and manager functions against throwaway dummy add-ons (installed and removed again; none of your own add-ons were toggled). Dialog pop-ups and the file browser were **not clicked by a human**; operators were called with their execute path.
+- Select the collection icon on an add-on row to add it to one or more collections, or create a new collection.
+- Use **Create Collection** to make an empty collection.
+- The collection header's checkbox is its master switch.
+- A partially enabled collection is marked with a dash. Toggle it again to request that all its installed members be enabled.
+- Removing an add-on from a collection does not uninstall it. Deleting a collection also leaves its add-ons installed.
 
-| # | Requested workflow | Result |
-|---|---|---|
-| 1 | Open from N-panel | Panel registers; screenshots show the "Plugins Manager" section drawing (empty and populated). Note: the sidebar tab was shown by temporarily merging the panel into the Item tab for the screenshot, then restored. |
-| 2 | Search | Pass: by module id, name, description, no-match, finds add-ons inside collections, clear button. |
-| 3 | Enable / disable | Pass: `register()`/`unregister()` of dummy add-ons really ran (legacy and extension); failing add-on gives an error and stays disabled. |
-| 4-5 | Favorites + sorting | Pass: favorite independent of state; order fav > enabled > disabled inside collections; order updates after toggling; no duplicates between lists. |
-| 6-8 | Create collection, add several, enable/disable whole collection | Pass (create, rename, duplicate/empty names rejected, add/remove, empty collection, master toggle, delete active collection). |
-| 9 | Same add-on in two collections | Pass: A={a,b}, B={b,c}; disabling A keeps b on; pre-enabled manual add-on survives; conflict warning and PARTIAL state; restore from PARTIAL; reconcile does not fight a user suppression. |
-| 10-11 | Install / uninstall | Pass: legacy zip x5, extension zip, overwrite, duplicate refused, corrupt/missing file errors, uninstall removes files and cleans favorites / manual / all collections; core add-on, self-uninstall refused. Also installed this package's own extension zip with Blender's installer, which passed `blender --command extension validate`; it is the copy currently enabled in your Blender. |
-| 12 | Restart persistence | **Not a true restart.** Verified: JSON on disk equals memory; add-on disabled, module unloaded and re-registered; state identical after reload; corrupt-config recovery. A real quit/relaunch was not performed. |
-| 13 | Sorting in collections | Pass (see 4-5). |
+### Install and uninstall
 
-Counts: 77 checks, 75 passed outright. Two "failures" were wrong expectations in my test script, not add-on bugs: searching `pm_test_b` also (correctly) matched `pm_test_bad`, and one collection-delete test forgot another active collection also owned the add-on. The second was re-run with a corrected scenario and passed.
+- **Install Addon** accepts `.zip` extension packages, legacy add-on ZIPs, and `.py` files.
+- The installer provides overwrite and enable-after-install options.
+- **Uninstall** is available in an add-on's expanded details when Blender identifies it as removable. Uninstalling deletes files; disabling does not.
 
-**Not tested:** Blender versions other than 5.2.0; macOS/Linux; remote extension repositories; add-ons with wheels; hundreds of add-ons (51 present; view build measured well under 5 ms per redraw); clicking confirmation dialogs and the file browser by hand; a true restart.
+## Compatibility
+
+- **Declared minimum:** Blender 4.2.0.
+- **Tested by the developer:** Blender 5.2.0 LTS on Windows.
+- Blender 4.2–5.1 and other operating systems have not been verified by the developer.
+- Blender 2.8–4.1 are not supported.
+
+## Known limitations
+
+- Add-on dependencies are detected heuristically from top-level imports in an add-on's `__init__.py`. Imports in submodules and dynamic imports may not be detected.
+- Built-in add-ons shipped with Blender and add-ons in the read-only System extension repository cannot be uninstalled through this tool.
+- Extension ZIPs are installed into the local writable repository. Installing directly from remote extension repositories remains part of Blender's own **Get Extensions** workflow.
+- Blender's own preference-saving behavior affects whether enabled states persist across restarts. Active collection states are re-applied by Plugins Manager during startup.
+- The developer's test report records 77 checks (75 passed outright; two test-script expectations were corrected). A true quit-and-relaunch test, manual interaction with file-browser/dialog windows, other Blender versions, and macOS/Linux were not tested.
+
+## Data and privacy
+
+Favorites and collection configuration are stored locally in `plugins_manager.json` in Blender's user configuration folder. The add-on does not require an online account or a network connection for its core management features.
+
+## Free distribution and support policy
+
+Plugins Manager is distributed free of charge. There are no paid features or subscription requirements.
+
+The software is provided **AS IS**, without warranties or guarantees. The developer does not promise ongoing maintenance, compatibility with future Blender versions, technical support, or bug fixes. Users are responsible for evaluating the software before relying on it in their projects.
+
+You may submit feedback or report an issue through GitHub, but a response or fix is not guaranteed.
+
+## License
+
+The Extension manifest declares **GNU General Public License v3.0 or later (GPL-3.0-or-later)**. See the [GNU GPL v3 text](https://www.gnu.org/licenses/gpl-3.0.html).
+
+---
+
+<div align="center">
+
+**Plugins Manager** · Free Blender community tool
+
+</div>
