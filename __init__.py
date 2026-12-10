@@ -1,6 +1,6 @@
 bl_info = {
     "name": "Plugins Manager",
-    "author": "Plugins Manager contributors",
+    "author": "Nathan Nguyen",
     "version": (1, 0, 1),
     "blender": (4, 2, 0),
     "location": "3D Viewport > Sidebar (N) > Plugins Manager",
