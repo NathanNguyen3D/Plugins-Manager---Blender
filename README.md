@@ -26,7 +26,7 @@ A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favor
 - **Live search** — search by add-on name, module identifier, description, author, or category.
 - **Favorites** — pin frequently used add-ons to a dedicated section.
 - **Addon Collections** — create named groups, add one add-on to multiple collections, and use each collection's master switch.
-- **Shared membership handling** — an add-on required by another active collection or manually enabled is not automatically disabled when a different collection is switched off.
+- **Collection Ownership Management** — add-ons already enabled when a collection is activated become managed by that collection. Manually enabled add-ons outside active collection ownership remain enabled, while shared add-ons stay enabled as long as at least one active collection requires them.
 - **Enabled / Disabled lists** — view add-ons grouped by their current state, with alphabetical sorting.
 - **Install from disk** — install extension ZIPs, legacy add-on ZIPs, or individual `.py` files.
 - **Uninstall** — remove eligible add-ons from disk after a confirmation step.
