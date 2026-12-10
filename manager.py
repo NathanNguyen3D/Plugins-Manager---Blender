@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """State management: enabling/disabling, favorites and collection ownership.
 
 OWNERSHIP MODEL
