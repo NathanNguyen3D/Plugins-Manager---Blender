@@ -28,7 +28,7 @@ ADDON_CLASSES = (
     "PLUGINS_MANAGER_OT_clear_search",
     "PLUGINS_MANAGER_OT_install_addon",
     "PLUGINS_MANAGER_OT_uninstall_addon",
-    "PLUGINS_MANAGER_PT_panel",
+    "PLUGINS_MANAGER_PT_main",
 )
 
 
