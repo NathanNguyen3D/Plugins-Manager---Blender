@@ -1,0 +1,19 @@
+schema_version = "1.0.0"
+
+id = "plugins_manager"
+version = "1.0.1"
+name = "Plugins Manager"
+tagline = "Manage add-ons from the N-panel with favorites and collections"
+maintainer = "Plugins Manager contributors <noreply@example.com>"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+tags = ["System"]
+
+[permissions]
+files = "Install/remove add-ons; save favorites in user config"
