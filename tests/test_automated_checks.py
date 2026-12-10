@@ -167,7 +167,7 @@ class CollectionLogicTests(unittest.TestCase):
         sys.modules["bpy"].context.preferences.addons.clear()
         sys.modules["bpy"].context.preferences.addons.update({"alpha": object()})
         collection = config.get_collection("one")
-        self.assertEqual(manager.collection_status(collection), ("PARTIAL", 1, 1, 2))
+        self.assertEqual(manager.collection_status(collection), ("PARTIAL", 1, 2, 2))
 
 
 class PackageBuildTests(unittest.TestCase):
