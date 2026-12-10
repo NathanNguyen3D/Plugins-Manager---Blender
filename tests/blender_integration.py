@@ -69,8 +69,8 @@ def main() -> None:
                 None,
             )
             check(cls is not None, "Expected Blender class is missing: " + class_name)
-            check(bpy.utils.is_registered_class(cls),
-                  "Blender did not register class: " + class_name)
+            check(hasattr(bpy.types, class_name),
+                  "Blender did not expose registered class: " + class_name)
 
         result = bpy.ops.plugins_manager.refresh()
         check("FINISHED" in result, "Refresh operator did not finish successfully.")
@@ -85,7 +85,7 @@ def main() -> None:
           "Startup reconciliation timer remained after unregister.")
     for module in (addon.props, addon.operators, addon.ui):
         for cls in getattr(module, "classes", ()):
-            check(not bpy.utils.is_registered_class(cls),
+            check(not hasattr(bpy.types, cls.__name__),
                   "Blender class remained registered after unregister: " + cls.__name__)
 
     print("PLUGINS_MANAGER_BLENDER_INTEGRATION_OK "
