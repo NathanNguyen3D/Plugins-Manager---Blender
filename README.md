@@ -1,4 +1,4 @@
-# Plugins Manager 1.0.0 (Blender add-on)
+# Plugins Manager 1.0.1 (Blender add-on)
 
 Preferences > Add-ons, brought into the 3D Viewport sidebar (N-panel), plus Favorites and Addon Collections.
 
@@ -6,13 +6,13 @@ Preferences > Add-ons, brought into the 3D Viewport sidebar (N-panel), plus Favo
 
 | File | Use |
 |---|---|
-| `plugins_manager-1.0.0.zip` | **Recommended.** Blender Extension package (Blender 4.2+). |
-| `plugins_manager-1.0.0-legacy.zip` | Same code as a classic add-on zip (folder inside). |
+| `plugins_manager-1.0.1.zip` | **Recommended.** Blender Extension package (Blender 4.2+). |
+| `plugins_manager-1.0.1-legacy.zip` | Same code as a classic add-on zip (folder inside). |
 | `source_plugins_manager/` | Project folder: `config.py`, `discovery.py`, `manager.py`, `installer.py`, `props.py`, `operators.py`, `ui.py`, `__init__.py`, `blender_manifest.toml`. |
 
 ## Install
 
-1. Blender > Edit > Preferences > Get Extensions > top-right arrow menu > **Install from Disk...** > pick `plugins_manager-1.0.0.zip`.
+1. Blender > Edit > Preferences > Get Extensions > top-right arrow menu > **Install from Disk...** > pick `plugins_manager-1.0.1.zip`.
 2. Enable it. (Legacy zip: Preferences > Add-ons > Install from Disk, if your build offers it.)
 3. In the 3D Viewport press **N** and open the **Plugins Manager** tab.
 
