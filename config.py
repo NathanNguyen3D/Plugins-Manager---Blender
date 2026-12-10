@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Persistent configuration for Plugins Manager.
 
 Stored as JSON in Blender's user CONFIG directory so it survives restarts and is
