@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Window-manager properties (UI state only; nothing important lives here)."""
 
 import bpy
