@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Add-on / extension discovery and metadata cache.
 
 The cache is rebuilt only on explicit refresh (start-up, install, uninstall,
