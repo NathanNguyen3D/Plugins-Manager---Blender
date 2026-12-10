@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """N-panel user interface (3D Viewport > Sidebar > "Plugins Manager")."""
 
 import textwrap
