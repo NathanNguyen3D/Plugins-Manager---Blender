@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Install / uninstall add-ons using Blender's own operators.
 
 * Extension packages (zip containing blender_manifest.toml) -> bpy.ops.extensions.package_install_files
