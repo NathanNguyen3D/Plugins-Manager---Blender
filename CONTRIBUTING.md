@@ -35,14 +35,19 @@ If you submit a pull request:
 
 A pull request may be declined or left unreviewed. Submission does not create a maintenance or support obligation.
 
-
 ## Running Automated Checks
 
-The project uses Python's standard-library `unittest`; no third-party test dependencies are required. Use Python 3.11 or newer:
+The project uses Python's standard-library `unittest`; no third-party test dependencies are required for the unit tests. Use Python 3.11 or newer:
 
 ```bash
 python -m unittest discover -s tests -v
 python tools/build_package.py --output dist/plugins_manager.zip
 ```
 
-The automated tests use lightweight Blender API stubs to test core logic and package handling without launching Blender. They do not verify Blender UI behavior or replace manual testing in a real Blender installation. Please include the Blender version and operating system when reporting results from manual tests.
+These unit tests use lightweight Blender API stubs and do not launch Blender. The integration smoke test requires a real Blender 4.2+ executable:
+
+```bash
+blender --background --factory-startup --python tests/blender_integration.py
+```
+
+The integration test registers the add-on, checks its Blender properties/classes and Refresh operator, then unregisters it. It does not test interactive GUI behavior, file dialogs, or every add-on management operation. CI runs this test against Blender 4.2 and 5.2 on Linux. Please include the Blender version and operating system when reporting results from manual tests.
