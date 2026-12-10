@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Operators behind every button of the panel. Each one reports a clear message."""
 
 import bpy
