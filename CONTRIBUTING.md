@@ -34,3 +34,15 @@ If you submit a pull request:
 - Ensure you have the right to submit the contribution under GPL-3.0-or-later.
 
 A pull request may be declined or left unreviewed. Submission does not create a maintenance or support obligation.
+
+
+## Running Automated Checks
+
+The project uses Python's standard-library `unittest`; no third-party test dependencies are required. Use Python 3.11 or newer:
+
+```bash
+python -m unittest discover -s tests -v
+python tools/build_package.py --output dist/plugins_manager.zip
+```
+
+The automated tests use lightweight Blender API stubs to test core logic and package handling without launching Blender. They do not verify Blender UI behavior or replace manual testing in a real Blender installation. Please include the Blender version and operating system when reporting results from manual tests.
