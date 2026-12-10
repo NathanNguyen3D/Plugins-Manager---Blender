@@ -47,7 +47,7 @@ def validate_source(root: Path = ROOT) -> dict:
             raise FileNotFoundError("Required package file is missing: " + relative)
         if path.suffix == ".py":
             source = path.read_text(encoding="utf-8")
-            if "SPDX-License-Identifier: GPL-3.0-or-later" not in source.splitlines()[:5]:
+            if not any("SPDX-License-Identifier: GPL-3.0-or-later" in line for line in source.splitlines()[:5]):
                 raise ValueError(relative + " is missing its GPL-3.0-or-later SPDX header.")
             ast.parse(source, filename=str(path))
 
