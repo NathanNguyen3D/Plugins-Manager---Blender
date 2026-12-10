@@ -1,10 +1,18 @@
+<div align="center">
+
+<img src="assets/banner.webp" alt="Plugins Manager — Organize, Manage, Create" width="100%">
+
 # Plugins Manager
 
-A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favorite, organize, enable, disable, install, and uninstall add-ons without repeatedly opening Preferences.
+**Organize · Manage · Create**
 
 [![Automated Checks](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/actions/workflows/checks.yml/badge.svg)](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/actions/workflows/checks.yml)
 
+A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favorite, organize, enable, disable, install, and uninstall add-ons without repeatedly opening Preferences.
+
 [Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Usage](#usage) · [Compatibility](#compatibility) · [Limitations](#known-limitations)
+
+</div>
 
 ---
 
@@ -30,7 +38,8 @@ A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favor
 
 ### Blender 4.2 and newer
 
-1. Download the latest version from the [GitHub Releases page](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/releases/latest).
+1. Download the latest version from the
+   [GitHub Releases page](https://github.com/NathanNguyen3D/Plugins-Manager---Blender/releases/latest).
 2. In Blender, open **Edit → Preferences → Get Extensions**.
 3. Open the menu in the top-right corner and choose **Install from Disk…**.
 4. Select the downloaded ZIP and install it.
@@ -77,9 +86,9 @@ A Blender add-on manager inside the 3D Viewport Sidebar (N-panel). Search, favor
 
 ## Automated checks
 
-GitHub Actions runs checks on pushes to `main`, pull requests, and manual workflow dispatches.
+GitHub Actions runs the automated checks on pushes to `main`, pull requests, and manual workflow dispatches.
 
-Run the Python unit tests and package validation locally with Python 3.11 or newer:
+To run the Python unit tests and package validation locally, use Python 3.11 or newer:
 
 ```bash
 python -m unittest discover -s tests -v
@@ -122,4 +131,8 @@ The Extension manifest declares **GNU General Public License v3.0 or later (GPL-
 
 ---
 
+<div align="center">
+
 **Plugins Manager** · Free Blender community tool
+
+</div>
