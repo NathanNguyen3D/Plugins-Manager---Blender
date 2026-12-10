@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run automated tests
+      - name: Run automated unit tests
         run: python -m unittest discover -s tests -v
 
       - name: Build and validate Blender Extension package
@@ -37,3 +37,25 @@ jobs:
           path: dist/plugins_manager.zip
           if-no-files-found: error
           retention-days: 14
+
+  blender-integration:
+    name: Blender ${{ matrix.blender_version }} background integration
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        blender_version: ["4.2", "5.2"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        uses: bradyajohnston/setup-blender@v5
+        with:
+          version: ${{ matrix.blender_version }}
+
+      - name: Run add-on integration smoke test
+        env:
+          BLENDER_USER_CONFIG: ${{ runner.temp }}/blender-config
+        run: blender --background --factory-startup --python tests/blender_integration.py
